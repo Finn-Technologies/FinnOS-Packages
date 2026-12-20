@@ -34,7 +34,13 @@ Run the following commands in Bash on an up-to-date FinnOS system. They download
 
 ## Configure pacman
 
-Keep a backup of `/etc/pacman.conf`. In that file, use one active `[finnos]` section. Replace the disabled placeholder or its server line if present. Leave the base package repositories enabled.
+Keep a backup of `/etc/pacman.conf`. The standard FinnOS installer excludes GTK 4 and installed documentation. Pika Backup needs GTK 4. In the `[options]` section, remove just `gtk4` from `IgnorePkg`. Keep all other package exclusions. To install both German guides, put this line after the last `NoExtract` setting in the same section.
+
+```ini
+NoExtract = !usr/share/doc/finnos-editorial/USAGE.md !usr/share/doc/finnos-accessibility/USAGE.md
+```
+
+Use one active `[finnos]` section. Replace the disabled placeholder or its server line if present. Leave the base package repositories enabled.
 
 ```ini
 [finnos]
@@ -42,7 +48,16 @@ SigLevel = Required TrustedOnly
 Server = https://raw.githubusercontent.com/Finn-Technologies/FinnOS-Packages/main/$repo/os/$arch
 ```
 
-Inspect the proposed changes before accepting the transaction. Include the package names needed on this workstation.
+To preview the edits on a stock system, run the following from a reviewed checkout of this repository as an ordinary user. [configure.py](configure.py) prints a candidate file. It leaves the installed file and signing trust untouched and stops for custom mirrors and signature policies. If you use included configuration files or manage exclusions centrally, review those separately.
+
+```sh
+candidate=$(mktemp)
+python3 -I configure.py /etc/pacman.conf > "$candidate" &&
+    pacman-conf --config "$candidate" --repo finnos &&
+    diff -u /etc/pacman.conf "$candidate"
+```
+
+A diff exit status of 1 means the files differ. Check that the server, signature policy, GTK 4 and the two guides are the only intended changes. Apply the reviewed edits with `sudoedit /etc/pacman.conf` and remove the temporary file. Inspect the proposed transaction before accepting. Include the package names needed on this workstation.
 
 ```sh
 sudo pacman -Syu --needed finnos-editorial finnos-accessibility
@@ -56,4 +71,4 @@ If a signature fails, stop the update. Check the clock, signing fingerprint and 
 
 ## Audit a checkout
 
-Run `./verify.sh` on FinnOS to verify both indexes, the package signatures and their SHA-256 values against the signed database. Package recipes and the German workstation guides are in [packages](packages). All packages are architecture independent. Each architecture has its own signed package and file databases.
+Run `python3 -B test_configure.py` for the configuration checks. Run `./verify.sh` on FinnOS to verify both indexes, the package signatures and their SHA-256 values against the signed database. Package recipes and the German workstation guides are in [packages](packages). All packages are architecture independent. Each architecture has its own signed package and file databases.
