@@ -1,0 +1,12 @@
+.DS_Store
+packages/*/src/
+packages/*/pkg/
+packages/*/*.pkg.tar.*
+packages/*/*.log
+*.key
+*.pem
+*.kbx
+*.rev
+*.private
+*secret*
+.gnupg/

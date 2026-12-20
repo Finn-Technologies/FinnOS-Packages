@@ -1,0 +1,22 @@
+pkgname=finnos-packages-keyring
+pkgver=2026.12.20
+pkgrel=1
+pkgdesc='Public signing key and mirror for FinnOS Packages'
+arch=('any')
+url='https://github.com/Finn-Technologies/FinnOS-Packages'
+license=('MIT')
+depends=('pacman')
+backup=('etc/pacman.d/finnos-packages-mirrorlist')
+source=(finnos-packages.gpg finnos-packages-trusted finnos-packages-mirrorlist)
+sha256sums=(
+    7839beb8f78c961b885f538f68af62023c4c8d6e799fc8f3568ce98a440d6dd6
+    4db6171ffbc203ac4b7bd7574a32c503b658ee0dc8398eb4014316f503337ef9
+    1a8d2110aa1d2cb820feda2eef09f48e615fbd24044802c47c4626a2d10471d6
+)
+
+package() {
+    for file in finnos-packages.gpg finnos-packages-trusted; do
+        install -Dm644 "$srcdir/$file" "$pkgdir/usr/share/pacman/keyrings/$file"
+    done
+    install -Dm644 "$srcdir/finnos-packages-mirrorlist" "$pkgdir/etc/pacman.d/finnos-packages-mirrorlist"
+}

@@ -1,0 +1,18 @@
+pkgname=finnos-accessibility
+pkgver=1.0
+pkgrel=1
+pkgdesc='Orca screen reader and speech output for FinnOS'
+arch=('any')
+url='https://github.com/Finn-Technologies/FinnOS-Packages'
+license=('MIT')
+depends=('finnos-packages-keyring' 'orca' 'speech-dispatcher' 'espeak-ng')
+source=(USAGE.md org.finnos.Orca.desktop)
+sha256sums=(
+    08368b273fb5248036bca4aacd97605a4a4dbb6390df05209bcfe44b3df6b12b
+    f12e003b908f40bd0790baac085710998bb74d8a1bc49f73b9abe632ef181446
+)
+
+package() {
+    install -Dm644 "$srcdir/org.finnos.Orca.desktop" "$pkgdir/usr/share/applications/org.finnos.Orca.desktop"
+    install -Dm644 "$srcdir/USAGE.md" "$pkgdir/usr/share/doc/$pkgname/USAGE.md"
+}

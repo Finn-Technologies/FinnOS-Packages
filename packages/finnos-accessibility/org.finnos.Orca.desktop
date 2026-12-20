@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Screen Reader
+Name[de]=Bildschirmleser
+Name[tr]=Ekran Okuyucu
+Comment=Start Orca
+Comment[de]=Orca starten
+Comment[tr]=Orca uygulamasını başlat
+Exec=orca
+TryExec=orca
+Icon=orca
+Terminal=false
+Categories=Utility;Accessibility;
+Keywords=Orca;Speech;Accessibility;
+Keywords[de]=Orca;Sprachausgabe;Barrierefreiheit;

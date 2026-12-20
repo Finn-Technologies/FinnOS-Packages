@@ -1,0 +1,15 @@
+pkgname=finnos-editorial
+pkgver=1.0
+pkgrel=1
+pkgdesc='Backup, password management, X11 and network shares for FinnOS editorial workstations'
+arch=('any')
+url='https://github.com/Finn-Technologies/FinnOS-Packages'
+license=('MIT')
+depends=('finnos-packages-keyring' 'pika-backup' 'keepassxc' 'xorg-xwayland' 'cifs-utils' 'nfs-utils' 'gvfs-smb' 'gnome-keyring')
+optdepends=('finnos-accessibility: screen reader and speech engine')
+source=(USAGE.md)
+sha256sums=(75aab53ad583fc9b5b822e7aaac9846a5b1fef017d4e6ce7d1ddb1b753606f4f)
+
+package() {
+    install -Dm644 "$srcdir/USAGE.md" "$pkgdir/usr/share/doc/$pkgname/USAGE.md"
+}
